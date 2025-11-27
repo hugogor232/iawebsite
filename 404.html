@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Page non trouvée. Oups, il semble que vous vous soyez perdu dans le cyberespace.">
+    <title>Page Introuvable - AutoIA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles spécifiques à la page 404 */
+        .error-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: radial-gradient(circle at 50% 50%, rgba(68, 0, 255, 0.1) 0%, rgba(10, 10, 10, 0) 70%);
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glitch-text {
+            font-size: 8rem;
+            font-weight: 900;
+            color: #fff;
+            position: relative;
+            margin-bottom: 1rem;
+            animation: glitch 1s linear infinite;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 #ff00c1;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -1px 0 #00fff9;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        .error-message {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        @keyframes glitch {
+            2%, 64% { transform: translate(2px,0) skew(0deg); }
+            4%, 60% { transform: translate(-2px,0) skew(0deg); }
+            62% { transform: translate(0,0) skew(5deg); }
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(26px, 9999px, 81px, 0); }
+            20% { clip: rect(83px, 9999px, 40px, 0); }
+            40% { clip: rect(6px, 9999px, 95px, 0); }
+            60% { clip: rect(45px, 9999px, 66px, 0); }
+            80% { clip: rect(96px, 9999px, 10px, 0); }
+            100% { clip: rect(5px, 9999px, 88px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(56px, 9999px, 21px, 0); }
+            20% { clip: rect(13px, 9999px, 80px, 0); }
+            40% { clip: rect(36px, 9999px, 55px, 0); }
+            60% { clip: rect(95px, 9999px, 26px, 0); }
+            80% { clip: rect(6px, 9999px, 10px, 0); }
+            100% { clip: rect(25px, 9999px, 68px, 0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(20px, -20px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body class="page-404" data-page-type="system">
+
+    <div class="error-container">
+        <!-- Éléments décoratifs -->
+        <div class="floating-element" style="top: 10%; left: 10%; font-size: 4rem;">🤖</div>
+        <div class="floating-element" style="bottom: 20%; right: 15%; font-size: 3rem; animation-delay: -2s;">⚙️</div>
+        <div class="floating-element" style="top: 30%; right: 10%; font-size: 2rem; animation-delay: -5s;">⚡</div>
+
+        <h1 class="glitch-text" data-text="404">404</h1>
+        <p class="error-message">
+            Oups ! Il semble que l'intelligence artificielle ait perdu le fil...<br>
+            La page que vous recherchez n'existe pas ou a été déplacée.
+        </p>
+
+        <div class="action-buttons">
+            <a href="index.html" class="btn-primary">Retour à l'accueil</a>
+            <a href="dashboard.html" class="btn-secondary">Mon Tableau de Bord</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Redirection intelligente si connecté
+        document.addEventListener('DOMContentLoaded', () => {
+            const dashboardBtn = document.querySelector('a[href="dashboard.html"]');
+            
+            // Vérification simple de session (localStorage) pour afficher/masquer le bouton dashboard
+            const session = localStorage.getItem('auth_session');
+            if (!session) {
+                dashboardBtn.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

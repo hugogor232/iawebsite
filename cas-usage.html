@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez comment nos clients utilisent l'IA pour transformer leur business. Études de cas détaillées et ROI mesuré.">
+    <title>Cas d'Usage - Automatisation IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles spécifiques à la page Cas d'Usage */
+        .case-study-hero {
+            padding: 100px 0 60px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(68, 0, 255, 0.05) 100%);
+        }
+
+        .case-study-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .case-study-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary-color);
+        }
+
+        .case-content {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .case-visual {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-visual::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(68,0,255,0.1) 0%, transparent 70%);
+            animation: pulse 5s infinite ease-in-out;
+        }
+
+        .case-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(68, 0, 255, 0.1);
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .case-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .case-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+        }
+
+        .stat-box h4 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-box p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Graphiques animés CSS */
+        .chart-container {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 0 20px;
+        }
+
+        .chart-bar {
+            width: 40px;
+            background: linear-gradient(to top, var(--primary-color), var(--secondary-color));
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: height 1s ease-out;
+            height: 0; /* Animé via JS */
+        }
+
+        .chart-bar::after {
+            content: attr(data-value);
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .chart-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            width: 100px;
+            text-align: center;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        @media (max-width: 992px) {
+            .case-study-card {
+                grid-template-columns: 1fr;
+            }
+            .case-visual {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .case-stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="page-cas-usage" data-page-type="public">
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                AutoIA
+            </a>
+            <button class="burger-menu" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="solutions-ia.html">Solutions IA</a></li>
+                    <li><a href="cas-usage.html" class="active">Cas d'usage</a></li>
+                    <li><a href="tarifs.html">Tarifs</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
+                </ul>
+                <div class="nav-cta" id="auth-buttons">
+                    <a href="login-oauth.html" class="btn-secondary">Connexion</a>
+                    <a href="demo.html" class="btn-primary">Démo Gratuite</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="case-study-hero container">
+            <h1 class="gradient-text" style="font-size: 3rem; font-weight: 900; margin-bottom: 1rem;">L'IA en Action</h1>
+            <p style="color: var(--text-secondary); max-width: 700px; margin: 0 auto; font-size: 1.2rem;">
+                Découvrez comment nos solutions transforment concrètement les opérations de nos clients avec des résultats mesurables.
+            </p>
+        </section>
+
+        <!-- Case Studies List -->
+        <section class="container mb-5">
+            
+            <!-- Case Study 1 -->
+            <article class="case-study-card">
+                <div class="case-content">
+                    <span class="case-tag">Logistique & Supply Chain</span>
+                    <h2 class="case-title">Optimisation de flotte pour GlobalTrans</h2>
+                    <p class="text-secondary mb-4">
+                        GlobalTrans perdait 15% de marge à cause de trajets inefficaces. Notre algorithme d'IA a recalculé en temps réel les itinéraires de 500 camions.
+                    </p>
+                    <div class="case-stats-grid">
+                        <div class="stat-box">
+                            <h4>-22%</h4>
+                            <p>Coûts carburant</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>+35%</h4>
+                            <p>Livraisons / jour</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>3 mois</h4>
+                            <p>ROI atteint</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-visual">
+                    <div class="chart-container" id="chart-logistics">
+                        <div class="chart-bar" data-value="Avant" data-height="40%">
+                            <span class="chart-label">Efficacité Avant</span>
+                        </div>
+                        <div class="chart-bar" data-value="Après" data-height="85%" style="background: linear-gradient(to top, #00c6ff, #0072ff);">
+                            <span class="chart-label">Efficacité Après</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Case Study 2 -->
+            <article class="case-study-card">
+                <div class="case-visual">
+                    <div class="chart-container" id="chart-finance">
+                        <div class="chart-bar" data-value="Manuel" data-height="30%">
+                            <span class="chart-label">Traitement Manuel</span>
+                        </div>
+                        <div class="chart-bar" data-value="IA" data-height="95%" style="background: linear-gradient(to top, #f093fb, #f5576c);">
+                            <span class="chart-label">Traitement IA</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-content">
+                    <span class="case-tag">Banque & Finance</span>
+                    <h2 class="case-title">Automatisation KYC pour NeoBank</h2>
+                    <p class="text-secondary mb-4">
+                        Le processus d'ouverture de compte prenait 3 jours. Grâce à notre solution de vision par ordinateur et NLP, la vérification est instantanée.
+                    </p>
+                    <div class="case-stats-grid">
+                        <div class="stat-box">
+                            <h4>3 min</h4>
+                            <p>Temps moyen</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>-60%</h4>
+                            <p>Coûts admin</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>99.9%</h4>
+                            <p>Précision</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Case Study 3 -->
+            <article class="case-study-card">
+                <div class="case-content">
+                    <span class="case-tag">E-commerce</span>
+                    <h2 class="case-title">Recommandation produit pour ShopStyle</h2>
+                    <p class="text-secondary mb-4">
+                        Intégration d'un moteur de recommandation personnalisé basé sur le comportement utilisateur en temps réel.
+                    </p>
+                    <div class="case-stats-grid">
+                        <div class="stat-box">
+                            <h4>+45%</h4>
+                            <p>Panier moyen</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>+120%</h4>
+                            <p>Taux de conversion</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>x3</h4>
+                            <p>Rétention client</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-visual">
+                    <div class="chart-container" id="chart-ecommerce">
+                        <div class="chart-bar" data-value="Q1" data-height="30%">
+                            <span class="chart-label">Ventes Q1</span>
+                        </div>
+                        <div class="chart-bar" data-value="Q2" data-height="45%">
+                            <span class="chart-label">Ventes Q2</span>
+                        </div>
+                        <div class="chart-bar" data-value="Q3 (IA)" data-height="90%" style="background: linear-gradient(to top, #43e97b, #38f9d7);">
+                            <span class="chart-label">Ventes Q3 (IA)</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section-padding text-center">
+            <div class="glass-card container p-5">
+                <h2 class="mb-3">Ces résultats vous inspirent ?</h2>
+                <p class="mb-4 text-secondary">Découvrez ce que nos clients disent de nous ou contactez-nous pour étudier votre propre cas d'usage.</p>
+                <div class="flex-center gap-1">
+                    <a href="temoignages.html" class="btn-secondary">Lire les témoignages</a>
+                    <a href="contact.html" class="btn-primary">Discuter de mon projet</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">AutoIA</a>
+                    <p>Solutions d'automatisation intelligente pour les entreprises modernes.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="solutions-ia.html">Solutions IA</a></li>
+                        <li><a href="cas-usage.html">Cas d'usage</a></li>
+                        <li><a href="tarifs.html">Tarifs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Entreprise</h4>
+                    <ul>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="temoignages.html">Témoignages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Confidentialité</a></li>
+                        <li><a href="#">CGU</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AutoIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth-oauth.js"></script>
+    <script>
+        // Animation des graphiques au scroll
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bars = entry.target.querySelectorAll('.chart-bar');
+                    bars.forEach(bar => {
+                        const height = bar.getAttribute('data-height');
+                        bar.style.height = height;
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.chart-container').forEach(el => observer.observe(el));
+
+        // Gestion de l'état connecté pour le header
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof authSession !== 'undefined' && authSession.isAuthenticated()) {
+                const userData = authSession.getUserData();
+                const authButtons = document.getElementById('auth-buttons');
+                if (authButtons && userData) {
+                    authButtons.innerHTML = `
+                        <a href="dashboard.html" class="btn-primary" style="display: flex; align-items: center; gap: 8px;">
+                            ${userData.avatar ? `<img src="${userData.avatar}" alt="Avatar" style="width: 24px; height: 24px; border-radius: 50%;">` : ''}
+                            Mon Espace
+                        </a>
+                    `;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez nos plans tarifaires flexibles pour l'automatisation IA. Solutions adaptées aux startups, PME et grandes entreprises.">
+    <title>Tarification - Automatisation IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles spécifiques à la page Tarifs */
+        .pricing-hero {
+            padding: 100px 0 60px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(68, 0, 255, 0.05) 100%);
+        }
+
+        .pricing-toggle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0 4rem;
+        }
+
+        .toggle-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .toggle-label.active {
+            color: #fff;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        .toggle-switch.annual::after {
+            transform: translateX(28px);
+        }
+
+        .save-badge {
+            background: rgba(68, 0, 255, 0.2);
+            color: var(--secondary-color);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-left: 0.5rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .pricing-card.featured {
+            background: linear-gradient(145deg, rgba(68, 0, 255, 0.1), rgba(10, 10, 10, 0.8));
+            border: 1px solid var(--primary-color);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-color);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(68, 0, 255, 0.4);
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .plan-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            min-height: 40px;
+        }
+
+        .plan-price {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .plan-period {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-left: 5px;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 2rem 0;
+            flex-grow: 1;
+        }
+
+        .features-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        .check-icon {
+            color: var(--secondary-color);
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .faq-section {
+            padding: 6rem 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem 0;
+        }
+
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            color: var(--text-secondary);
+            margin-top: 1rem;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 992px) {
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body class="page-tarifs" data-page-type="public">
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                AutoIA
+            </a>
+            <button class="burger-menu" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="solutions-ia.html">Solutions IA</a></li>
+                    <li><a href="cas-usage.html">Cas d'usage</a></li>
+                    <li><a href="temoignages.html">Témoignages</a></li>
+                    <li><a href="tarifs.html" class="active">Tarifs</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
+                </ul>
+                <div class="nav-cta" id="auth-buttons">
+                    <a href="login-oauth.html" class="btn-secondary">Connexion</a>
+                    <a href="demo.html" class="btn-primary">Démo Gratuite</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="pricing-hero container">
+            <h1 class="gradient-text" style="font-size: 3rem; font-weight: 900; margin-bottom: 1rem;">Investissez dans votre croissance</h1>
+            <p style="color: var(--text-secondary); max-width: 700px; margin: 0 auto; font-size: 1.2rem;">
+                Des solutions flexibles conçues pour évoluer avec votre entreprise. Aucun frais caché, annulation à tout moment.
+            </p>
+
+            <!-- Toggle Switch -->
+            <div class="pricing-toggle">
+                <span class="toggle-label active" id="monthly-label">Mensuel</span>
+                <div class="toggle-switch" id="billing-toggle"></div>
+                <span class="toggle-label" id="annual-label">Annuel <span class="save-badge">-20%</span></span>
+            </div>
+        </section>
+
+        <!-- Pricing Cards -->
+        <section class="container mb-5">
+            <div class="pricing-grid">
+                
+                <!-- Starter Plan -->
+                <div class="pricing-card">
+                    <h3 class="plan-name">Starter</h3>
+                    <p class="plan-desc">Idéal pour les startups et les petites équipes qui débutent l'automatisation.</p>
+                    <div class="plan-price">
+                        <span class="currency">€</span>
+                        <span class="amount" data-monthly="490" data-annual="390">490</span>
+                        <span class="plan-period">/mois</span>
+                    </div>
+                    <ul class="features-list">
+                        <li><span class="check-icon">✓</span> 5 Automatisations actives</li>
+                        <li><span class="check-icon">✓</span> 10 000 Requêtes API / mois</li>
+                        <li><span class="check-icon">✓</span> Support Email 48h</li>
+                        <li><span class="check-icon">✓</span> Accès Dashboard basique</li>
+                        <li><span class="check-icon">✓</span> 1 Utilisateur</li>
+                    </ul>
+                    <a href="inscription.html?plan=starter" class="btn-secondary">Commencer</a>
+                </div>
+
+                <!-- Business Plan (Featured) -->
+                <div class="pricing-card featured">
+                    <div class="popular-badge">POPULAIRE</div>
+                    <h3 class="plan-name">Business</h3>
+                    <p class="plan-desc">Pour les entreprises en croissance nécessitant plus de puissance et de support.</p>
+                    <div class="plan-price">
+                        <span class="currency">€</span>
+                        <span class="amount" data-monthly="990" data-annual="790">990</span>
+                        <span class="plan-period">/mois</span>
+                    </div>
+                    <ul class="features-list">
+                        <li><span class="check-icon">✓</span> 20 Automatisations actives</li>
+                        <li><span class="check-icon">✓</span> 100 000 Requêtes API / mois</li>
+                        <li><span class="check-icon">✓</span> Support Prioritaire 24h</li>
+                        <li><span class="check-icon">✓</span> Dashboard Analytics Avancé</li>
+                        <li><span class="check-icon">✓</span> 5 Utilisateurs</li>
+                        <li><span class="check-icon">✓</span> Modèles IA Personnalisables</li>
+                    </ul>
+                    <a href="inscription.html?plan=business" class="btn-primary">Choisir Business</a>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card">
+                    <h3 class="plan-name">Enterprise</h3>
+                    <p class="plan-desc">Solutions sur mesure pour les grandes organisations avec besoins critiques.</p>
+                    <div class="plan-price">
+                        <span class="amount">Sur devis</span>
+                    </div>
+                    <ul class="features-list">
+                        <li><span class="check-icon">✓</span> Automatisations Illimitées</li>
+                        <li><span class="check-icon">✓</span> Requêtes API Illimitées</li>
+                        <li><span class="check-icon">✓</span> Support Dédié 24/7</li>
+                        <li><span class="check-icon">✓</span> Déploiement On-Premise</li>
+                        <li><span class="check-icon">✓</span> Utilisateurs Illimités</li>
+                        <li><span class="check-icon">✓</span> SLA Garanti 99.99%</li>
+                        <li><span class="check-icon">✓</span> Audit de Sécurité Annuel</li>
+                    </ul>
+                    <a href="contact.html" class="btn-secondary">Contacter les ventes</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section container">
+            <h2 class="text-center mb-5">Questions Fréquentes</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Puis-je changer de plan à tout moment ?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Oui, vous pouvez passer à un plan supérieur ou inférieur à tout moment. Les changements prennent effet immédiatement et la facturation est ajustée au prorata.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Y a-t-il des frais d'installation ?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Non, il n'y a aucun frais d'installation pour les plans Starter et Business. Pour le plan Enterprise, des frais peuvent s'appliquer selon la complexité du déploiement sur site.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Comment fonctionne la période d'essai ?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Nous offrons une période d'essai de 14 jours sur le plan Business, sans carte bancaire requise. Vous avez accès à toutes les fonctionnalités pour tester la plateforme.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Mes données sont-elles sécurisées ?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Absolument. Nous utilisons un chiffrement de bout en bout (AES-256) et sommes conformes au RGPD. Vos données sont hébergées sur des serveurs sécurisés en Europe.
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="section-padding text-center">
+            <div class="glass-card container p-5">
+                <h2 class="mb-3">Besoin d'aide pour choisir ?</h2>
+                <p class="mb-4 text-secondary">Nos experts sont là pour analyser vos besoins et vous recommander la meilleure solution.</p>
+                <div class="flex-center gap-1">
+                    <a href="contact.html" class="btn-primary">Parler à un expert</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">AutoIA</a>
+                    <p>Solutions d'automatisation intelligente pour les entreprises modernes.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="solutions-ia.html">Solutions IA</a></li>
+                        <li><a href="cas-usage.html">Cas d'usage</a></li>
+                        <li><a href="tarifs.html">Tarifs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Entreprise</h4>
+                    <ul>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="temoignages.html">Témoignages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Confidentialité</a></li>
+                        <li><a href="#">CGU</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AutoIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth-oauth.js"></script>
+    <script>
+        // Gestion du toggle Mensuel / Annuel
+        const toggleSwitch = document.getElementById('billing-toggle');
+        const monthlyLabel = document.getElementById('monthly-label');
+        const annualLabel = document.getElementById('annual-label');
+        const prices = document.querySelectorAll('.amount[data-monthly]');
+
+        toggleSwitch.addEventListener('click', () => {
+            toggleSwitch.classList.toggle('annual');
+            monthlyLabel.classList.toggle('active');
+            annualLabel.classList.toggle('active');
+
+            const isAnnual = toggleSwitch.classList.contains('annual');
+
+            prices.forEach(price => {
+                // Animation fade out
+                price.style.opacity = '0';
+                
+                setTimeout(() => {
+                    if (isAnnual) {
+                        price.textContent = price.getAttribute('data-annual');
+                    } else {
+                        price.textContent = price.getAttribute('data-monthly');
+                    }
+                    // Animation fade in
+                    price.style.opacity = '1';
+                }, 200);
+            });
+        });
+
+        // Gestion de l'accordéon FAQ
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Fermer les autres items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-toggle').textContent = '+';
+                    }
+                });
+
+                // Toggle l'item courant
+                item.classList.toggle('active');
+                const toggle = item.querySelector('.faq-toggle');
+                toggle.textContent = item.classList.contains('active') ? '-' : '+';
+            });
+        });
+
+        // Gestion de l'état connecté pour le header
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof authSession !== 'undefined' && authSession.isAuthenticated()) {
+                const userData = authSession.getUserData();
+                const authButtons = document.getElementById('auth-buttons');
+                if (authButtons && userData) {
+                    authButtons.innerHTML = `
+                        <a href="dashboard.html" class="btn-primary" style="display: flex; align-items: center; gap: 8px;">
+                            ${userData.avatar ? `<img src="${userData.avatar}" alt="Avatar" style="width: 24px; height: 24px; border-radius: 50%;">` : ''}
+                            Mon Espace
+                        </a>
+                    `;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

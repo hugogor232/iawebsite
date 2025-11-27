@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez nos solutions d'intelligence artificielle par secteur : Finance, Santé, Retail, Industrie. Automatisation intelligente et analyse prédictive.">
+    <title>Solutions IA - Automatisation IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles spécifiques à la page Solutions IA */
+        .solutions-header {
+            padding: 100px 0 60px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(68, 0, 255, 0.05) 100%);
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            padding: 10px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(68, 0, 255, 0.4);
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .solution-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .solution-card.hidden {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary-color);
+        }
+
+        .card-image {
+            height: 200px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+        }
+
+        .card-body {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: #ccc;
+        }
+
+        .cta-banner {
+            background: linear-gradient(90deg, var(--primary-color) 0%, #7000ff 100%);
+            border-radius: 20px;
+            padding: 4rem;
+            text-align: center;
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xKSIvPjwvc3ZnPg==');
+            opacity: 0.3;
+        }
+
+        @media (max-width: 768px) {
+            .solutions-grid {
+                grid-template-columns: 1fr;
+            }
+            .cta-banner {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="page-solutions-ia" data-page-type="public">
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                AutoIA
+            </a>
+            <button class="burger-menu" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="solutions-ia.html" class="active">Solutions IA</a></li>
+                    <li><a href="cas-usage.html">Cas d'usage</a></li>
+                    <li><a href="tarifs.html">Tarifs</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
+                </ul>
+                <div class="nav-cta" id="auth-buttons">
+                    <a href="login-oauth.html" class="btn-secondary">Connexion</a>
+                    <a href="demo.html" class="btn-primary">Démo Gratuite</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Header Section -->
+        <section class="solutions-header container">
+            <h1 class="gradient-text" style="font-size: 3rem; font-weight: 900; margin-bottom: 1rem;">Solutions Technologiques</h1>
+            <p style="color: var(--text-secondary); max-width: 700px; margin: 0 auto; font-size: 1.2rem;">
+                Explorez notre catalogue de solutions d'IA prêtes à l'emploi, classées par secteur d'activité et technologie.
+            </p>
+
+            <!-- Filters -->
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="finance">Finance</button>
+                <button class="filter-btn" data-filter="retail">Retail</button>
+                <button class="filter-btn" data-filter="sante">Santé</button>
+                <button class="filter-btn" data-filter="industrie">Industrie</button>
+                <button class="filter-btn" data-filter="rh">Ressources Humaines</button>
+            </div>
+        </section>
+
+        <!-- Solutions Grid -->
+        <section class="container mb-5">
+            <div class="solutions-grid" id="solutions-grid">
+                
+                <!-- Card 1: Finance -->
+                <div class="solution-card" data-category="finance">
+                    <div class="card-image">
+                        <div class="card-icon">📊</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Finance</span>
+                        <h3 class="card-title">Détection de Fraude IA</h3>
+                        <p class="card-desc">Système temps réel analysant des millions de transactions pour identifier les anomalies et prévenir la fraude bancaire avec une précision de 99.8%.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Machine Learning</span>
+                            <span class="tech-badge">Big Data</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Retail -->
+                <div class="solution-card" data-category="retail">
+                    <div class="card-image">
+                        <div class="card-icon">🛒</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Retail</span>
+                        <h3 class="card-title">Prédiction de la Demande</h3>
+                        <p class="card-desc">Optimisez vos stocks grâce à nos algorithmes prédictifs qui anticipent les tendances de consommation et réduisent les ruptures de stock.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Deep Learning</span>
+                            <span class="tech-badge">Analytics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Santé -->
+                <div class="solution-card" data-category="sante">
+                    <div class="card-image">
+                        <div class="card-icon">🧬</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Santé</span>
+                        <h3 class="card-title">Diagnostic Assisté</h3>
+                        <p class="card-desc">Analyse d'imagerie médicale par vision par ordinateur pour assister les praticiens dans la détection précoce de pathologies.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Computer Vision</span>
+                            <span class="tech-badge">CNN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Industrie -->
+                <div class="solution-card" data-category="industrie">
+                    <div class="card-image">
+                        <div class="card-icon">🏭</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Industrie</span>
+                        <h3 class="card-title">Maintenance Prédictive</h3>
+                        <p class="card-desc">Capteurs IoT et IA pour prédire les pannes machines avant qu'elles ne surviennent, réduisant les temps d'arrêt de 40%.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">IoT</span>
+                            <span class="tech-badge">Time Series</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: RH -->
+                <div class="solution-card" data-category="rh">
+                    <div class="card-image">
+                        <div class="card-icon">🤝</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">RH</span>
+                        <h3 class="card-title">Matching CV Intelligent</h3>
+                        <p class="card-desc">Automatisation du tri des candidatures et matching sémantique pour trouver les meilleurs talents plus rapidement.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">NLP</span>
+                            <span class="tech-badge">Semantic Search</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: Retail -->
+                <div class="solution-card" data-category="retail">
+                    <div class="card-image">
+                        <div class="card-icon">💬</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Retail</span>
+                        <h3 class="card-title">Chatbot E-commerce</h3>
+                        <p class="card-desc">Assistant virtuel capable de gérer les retours, suivre les commandes et recommander des produits de manière conversationnelle.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">NLP</span>
+                            <span class="tech-badge">Chatbot</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CTA Banner -->
+        <section class="container">
+            <div class="cta-banner">
+                <h2 style="color: #fff; margin-bottom: 1rem;">Vous ne trouvez pas votre solution ?</h2>
+                <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Nos ingénieurs peuvent développer des modèles d'IA sur mesure adaptés à vos contraintes spécifiques.
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <a href="contact.html" class="btn-primary" style="background: #fff; color: var(--primary-color);">Contactez-nous</a>
+                    <a href="cas-usage.html" class="btn-secondary" style="border-color: #fff; color: #fff;">Voir les cas d'usage</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding text-center">
+            <p style="color: var(--text-secondary);">Prêt à voir ces solutions en action ?</p>
+            <a href="demo.html" class="text-link" style="font-size: 1.1rem;">Réserver une démonstration en direct →</a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">AutoIA</a>
+                    <p>Solutions d'automatisation intelligente pour les entreprises modernes.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="solutions-ia.html">Solutions IA</a></li>
+                        <li><a href="cas-usage.html">Cas d'usage</a></li>
+                        <li><a href="tarifs.html">Tarifs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Entreprise</h4>
+                    <ul>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="temoignages.html">Témoignages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Confidentialité</a></li>
+                        <li><a href="#">CGU</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AutoIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth-oauth.js"></script>
+    <script>
+        // Gestion des filtres
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.solution-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active button
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    cards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        
+                        if (filterValue === 'all' || category === filterValue) {
+                            card.classList.remove('hidden');
+                            // Petit délai pour l'animation
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1)';
+                            }, 50);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.9)';
+                            setTimeout(() => {
+                                card.classList.add('hidden');
+                            }, 300);
+                        }
+                    });
+                });
+            });
+
+            // Gestion de l'état connecté pour le header
+            if (typeof authSession !== 'undefined' && authSession.isAuthenticated()) {
+                const userData = authSession.getUserData();
+                const authButtons = document.getElementById('auth-buttons');
+                if (authButtons && userData) {
+                    authButtons.innerHTML = `
+                        <a href="dashboard.html" class="btn-primary" style="display: flex; align-items: center; gap: 8px;">
+                            ${userData.avatar ? `<img src="${userData.avatar}" alt="Avatar" style="width: 24px; height: 24px; border-radius: 50%;">` : ''}
+                            Mon Espace
+                        </a>
+                    `;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

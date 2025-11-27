@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Créez votre compte AutoIA pour démarrer votre transformation digitale. Inscription rapide et sécurisée.">
+    <title>Créer un compte - AutoIA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles spécifiques à la page d'inscription */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: radial-gradient(circle at 50% 50%, rgba(68, 0, 255, 0.1) 0%, rgba(10, 10, 10, 0) 70%);
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .auth-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .auth-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 10px;
+        }
+
+        .step-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .step-dot.active {
+            background: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        .form-step {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px;
+            color: #fff;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .validation-msg {
+            font-size: 0.8rem;
+            color: #ff4d4d;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .password-strength {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-top: 8px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0;
+            transition: width 0.3s, background-color 0.3s;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .auth-footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .auth-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="page-inscription" data-page-type="system">
+
+    <nav class="minimal-nav">
+        <a href="index.html" class="logo">AutoIA</a>
+        <a href="login-oauth.html" class="btn-back">Connexion</a>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="index.html" class="auth-logo">AutoIA</a>
+                <p class="auth-subtitle">Créez votre compte en quelques étapes</p>
+            </div>
+
+            <div class="step-indicator">
+                <div class="step-dot active" id="dot-1"></div>
+                <div class="step-dot" id="dot-2"></div>
+                <div class="step-dot" id="dot-3"></div>
+            </div>
+
+            <form id="registration-form">
+                <!-- Étape 1 : Identité -->
+                <div class="form-step active" id="step-1">
+                    <div class="form-group">
+                        <label for="fullname">Nom complet</label>
+                        <input type="text" id="fullname" required placeholder="Jean Dupont">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email professionnel</label>
+                        <input type="email" id="email" required placeholder="jean@entreprise.com">
+                        <div class="validation-msg" id="email-error">Veuillez entrer une adresse email valide.</div>
+                    </div>
+                    <button type="button" class="btn-primary w-100" onclick="nextStep(1)">Suivant</button>
+                    
+                    <div style="text-align: center; margin-top: 1.5rem; position: relative;">
+                        <span style="background: #0a0a0a; padding: 0 10px; color: var(--text-secondary); font-size: 0.8rem; position: relative; z-index: 1;">OU</span>
+                        <div style="position: absolute; top: 50%; width: 100%; height: 1px; background: rgba(255,255,255,0.1); z-index: 0;"></div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <a href="login-oauth.html" class="btn-secondary w-100" style="text-align: center; display: block;">S'inscrire avec Google / Microsoft</a>
+                    </div>
+                </div>
+
+                <!-- Étape 2 : Sécurité -->
+                <div class="form-step" id="step-2">
+                    <div class="form-group">
+                        <label for="password">Mot de passe</label>
+                        <input type="password" id="password" required placeholder="••••••••">
+                        <div class="password-strength">
+                            <div class="strength-bar" id="strength-bar"></div>
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 5px;">Au moins 8 caractères, une majuscule et un chiffre.</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirmer le mot de passe</label>
+                        <input type="password" id="confirm-password" required placeholder="••••••••">
+                        <div class="validation-msg" id="pwd-error">Les mots de passe ne correspondent pas.</div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary w-50" onclick="prevStep(2)">Retour</button>
+                        <button type="button" class="btn-primary w-50" onclick="nextStep(2)">Suivant</button>
+                    </div>
+                </div>
+
+                <!-- Étape 3 : Entreprise -->
+                <div class="form-step" id="step-3">
+                    <div class="form-group">
+                        <label for="company">Nom de l'entreprise</label>
+                        <input type="text" id="company" required placeholder="Votre société">
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Votre rôle</label>
+                        <input type="text" id="role" required placeholder="Ex: CTO, Chef de projet...">
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-container" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" required style="width: auto;">
+                            <span style="font-size: 0.85rem;">J'accepte les <a href="#" style="color: var(--primary-color);">CGU</a> et la politique de confidentialité.</span>
+                        </label>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary w-50" onclick="prevStep(3)">Retour</button>
+                        <button type="submit" class="btn-primary w-50">Créer mon compte</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="auth-footer">
+                <p>Déjà un compte ? <a href="login-oauth.html">Se connecter</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth-oauth.js"></script>
+    <script>
+        // Gestion des étapes du formulaire
+        let currentStep = 1;
+
+        function showStep(step) {
+            document.querySelectorAll('.form-step').forEach(el => el.classList.remove('active'));
+            document.getElementById(`step-${step}`).classList.add('active');
+            
+            document.querySelectorAll('.step-dot').forEach((dot, index) => {
+                if (index < step) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+        }
+
+        function nextStep(step) {
+            if (validateStep(step)) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+
+        function prevStep(step) {
+            currentStep--;
+            showStep(currentStep);
+        }
+
+        function validateStep(step) {
+            let isValid = true;
+            const stepEl = document.getElementById(`step-${step}`);
+            const inputs = stepEl.querySelectorAll('input[required]');
+
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.style.borderColor = '#ff4d4d';
+                } else {
+                    input.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                }
+            });
+
+            if (step === 1) {
+                const email = document.getElementById('email');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email.value)) {
+                    document.getElementById('email-error').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('email-error').style.display = 'none';
+                }
+            }
+
+            if (step === 2) {
+                const pwd = document.getElementById('password').value;
+                const confirm = document.getElementById('confirm-password').value;
+                if (pwd !== confirm) {
+                    document.getElementById('pwd-error').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('pwd-error').style.display = 'none';
+                }
+                
+                if (pwd.length < 8) {
+                    isValid = false;
+                    alert("Le mot de passe est trop court");
+                }
+            }
+
+            return isValid;
+        }
+
+        // Indicateur de force du mot de passe
+        document.getElementById('password').addEventListener('input', function(e) {
+            const val = e.target.value;
+            const bar = document.getElementById('strength-bar');
+            let strength = 0;
+
+            if (val.length > 7) strength++;
+            if (val.match(/[A-Z]/)) strength++;
+            if (val.match(/[0-9]/)) strength++;
+            if (val.match(/[^a-zA-Z0-9]/)) strength++;
+
+            const colors = ['#ff4d4d', '#ffa64d', '#ffff4d', '#4dff4d'];
+            const widths = ['25%', '50%', '75%', '100%'];
+
+            if (val.length > 0) {
+                bar.style.width = widths[strength - 1] || '10%';
+                bar.style.backgroundColor = colors[strength - 1] || '#ff4d4d';
+            } else {
+                bar.style.width = '0';
+            }
+        });
+
+        // Soumission finale
+        document.getElementById('registration-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Simulation création compte
+            const email = document.getElementById('email').value;
+            const name = document.getElementById('fullname').value;
+            
+            const mockUser = {
+                id: 'user_' + Date.now(),
+                email: email,
+                name: name,
+                avatar: 'https://ui-avatars.com/api/?name=' + name.replace(' ', '+'),
+                role: 'user',
+                provider: 'email'
+            };
+            
+            const token = 'mock_jwt_token_' + Date.now();
+            
+            if (typeof authSession !== 'undefined') {
+                authSession.createSession(mockUser, token);
+                // Initialiser les données utilisateur par défaut
+                const userData = new UserData();
+                userData.saveProjects([
+                    { name: 'Projet Démo', description: 'Votre premier projet d\'automatisation', status: 'En cours', createdAt: Date.now() }
+                ]);
+                
+                window.location.href = 'dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>

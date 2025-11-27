@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vérification de sécurité en deux étapes. Entrez le code reçu pour accéder à votre compte.">
+    <title>Double Authentification - AutoIA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles spécifiques à la page 2FA */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: radial-gradient(circle at 50% 50%, rgba(68, 0, 255, 0.1) 0%, rgba(10, 10, 10, 0) 70%);
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease-out;
+            text-align: center;
+        }
+
+        .auth-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(68, 0, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--primary-color);
+            border: 1px solid rgba(68, 0, 255, 0.2);
+        }
+
+        .auth-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .auth-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .code-inputs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .code-input {
+            width: 50px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1.5rem;
+            text-align: center;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .code-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(68, 0, 255, 0.05);
+            box-shadow: 0 0 15px rgba(68, 0, 255, 0.2);
+        }
+
+        .resend-timer {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .resend-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0.5;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .resend-link.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .resend-link:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="page-verification-2fa" data-page-type="system">
+
+    <nav class="minimal-nav">
+        <a href="index.html" class="logo">AutoIA</a>
+        <a href="login-oauth.html" class="btn-back">← Retour</a>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-icon">🔒</div>
+            <h1 class="auth-title">Vérification de sécurité</h1>
+            <p class="auth-subtitle">
+                Nous avons envoyé un code à 6 chiffres à votre adresse email ou sur votre application d'authentification.
+            </p>
+
+            <form id="2fa-form">
+                <div class="code-inputs">
+                    <input type="text" class="code-input" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+                    <input type="text" class="code-input" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+                    <input type="text" class="code-input" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+                    <input type="text" class="code-input" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+                    <input type="text" class="code-input" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+                    <input type="text" class="code-input" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+                </div>
+
+                <button type="submit" class="btn-primary w-100">Vérifier</button>
+            </form>
+
+            <div class="resend-timer">
+                Renvoyer le code dans <span id="timer">00:30</span>
+                <br>
+                <a id="resend-btn" class="resend-link">Renvoyer le code</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Gestion des inputs de code
+        const inputs = document.querySelectorAll('.code-input');
+        const form = document.getElementById('2fa-form');
+
+        inputs.forEach((input, index) => {
+            // Focus automatique
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1) {
+                    if (index < inputs.length - 1) {
+                        inputs[index + 1].focus();
+                    } else {
+                        // Si dernier input, on peut soumettre auto ou focus bouton
+                        form.querySelector('button').focus();
+                    }
+                }
+            });
+
+            // Gestion du Backspace
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && e.target.value === '') {
+                    if (index > 0) {
+                        inputs[index - 1].focus();
+                    }
+                }
+            });
+
+            // Coller le code complet
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasteData = e.clipboardData.getData('text').slice(0, 6).split('');
+                if (pasteData.length === 6 && pasteData.every(char => !isNaN(char))) {
+                    inputs.forEach((inp, i) => {
+                        inp.value = pasteData[i] || '';
+                    });
+                    inputs[5].focus();
+                }
+            });
+        });
+
+        // Timer pour renvoyer le code
+        let timeLeft = 30;
+        const timerDisplay = document.getElementById('timer');
+        const resendBtn = document.getElementById('resend-btn');
+
+        const countdown = setInterval(() => {
+            timeLeft--;
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                timerDisplay.style.display = 'none';
+                resendBtn.classList.add('active');
+                resendBtn.textContent = "Renvoyer le code maintenant";
+            }
+        }, 1000);
+
+        resendBtn.addEventListener('click', () => {
+            if (resendBtn.classList.contains('active')) {
+                alert('Nouveau code envoyé !');
+                window.location.reload();
+            }
+        });
+
+        // Soumission du formulaire
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const code = Array.from(inputs).map(input => input.value).join('');
+            
+            if (code.length === 6) {
+                // Simulation validation réussie
+                const btn = form.querySelector('button');
+                btn.textContent = 'Vérification...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    // Redirection vers dashboard
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            } else {
+                alert('Veuillez entrer un code valide à 6 chiffres.');
+            }
+        });
+    </script>
+</body>
+</html>

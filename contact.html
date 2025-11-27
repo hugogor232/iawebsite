@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contactez AutoIA pour vos projets d'automatisation intelligente. Support technique, commercial et partenariats.">
+    <title>Contactez-nous - Automatisation IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles spécifiques à la page Contact */
+        .contact-hero {
+            padding: 100px 0 60px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(68, 0, 255, 0.05) 100%);
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 20px 6rem;
+        }
+
+        .contact-info-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 3rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .info-icon {
+            background: rgba(68, 0, 255, 0.1);
+            color: var(--primary-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            margin: 0 0 0.5rem 0;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .info-content p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .info-content a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info-content a:hover {
+            color: #fff;
+        }
+
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 250px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-form-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(68, 0, 255, 0.05);
+            box-shadow: 0 0 0 3px rgba(68, 0, 255, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .validation-message {
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            font-size: 0.8rem;
+            color: #ff4d4d;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .form-group.error .form-input, .form-group.error .form-textarea {
+            border-color: #ff4d4d;
+        }
+
+        .form-group.error .validation-message {
+            opacity: 1;
+        }
+
+        .form-group.success .form-input, .form-group.success .form-textarea {
+            border-color: #00cc66;
+        }
+
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .success-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .success-modal {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 500px;
+            border: 1px solid var(--primary-color);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .success-overlay.active .success-modal {
+            transform: translateY(0);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1.5rem;
+            color: #fff;
+        }
+
+        @media (max-width: 992px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+            .contact-info-card {
+                order: 2;
+            }
+            .contact-form-container {
+                order: 1;
+            }
+        }
+    </style>
+</head>
+<body class="page-contact" data-page-type="public">
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                AutoIA
+            </a>
+            <button class="burger-menu" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="solutions-ia.html">Solutions IA</a></li>
+                    <li><a href="cas-usage.html">Cas d'usage</a></li>
+                    <li><a href="temoignages.html">Témoignages</a></li>
+                    <li><a href="tarifs.html">Tarifs</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
+                </ul>
+                <div class="nav-cta" id="auth-buttons">
+                    <a href="login-oauth.html" class="btn-secondary">Connexion</a>
+                    <a href="demo.html" class="btn-primary">Démo Gratuite</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="contact-hero container">
+            <h1 class="gradient-text" style="font-size: 3rem; font-weight: 900; margin-bottom: 1rem;">Parlons de votre projet</h1>
+            <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto; font-size: 1.1rem;">
+                Notre équipe d'experts est là pour répondre à toutes vos questions et vous accompagner dans votre transformation digitale.
+            </p>
+        </section>
+
+        <section class="contact-layout">
+            <!-- Contact Info -->
+            <div class="contact-info-card">
+                <div>
+                    <h3 class="mb-4">Nos Coordonnées</h3>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-content">
+                            <h4>Siège Social</h4>
+                            <p>123 Avenue de l'Innovation<br>75013 Paris, France</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">📧</div>
+                        <div class="info-content">
+                            <h4>Email</h4>
+                            <p>Commercial : <a href="mailto:sales@autoia.com">sales@autoia.com</a><br>
+                            Support : <a href="mailto:support@autoia.com">support@autoia.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div class="info-content">
+                            <h4>Téléphone</h4>
+                            <p>+33 (0)1 23 45 67 89<br>
+                            <span style="font-size: 0.85rem; opacity: 0.7;">Lun-Ven, 9h-18h</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <!-- Placeholder pour Google Maps -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2626.544672622616!2d2.368636615673327!3d48.82862897928456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e672260e0a6e09%3A0x6e6e23730761352!2sStation%20F!5e0!3m2!1sfr!2sfr!4v1620000000000!5m2!1sfr!2sfr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form-container">
+                <h3 class="mb-4">Envoyez-nous un message</h3>
+                <form id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="fullname" class="form-label">Nom complet</label>
+                        <input type="text" id="fullname" name="fullname" class="form-input" placeholder="Jean Dupont" required>
+                        <span class="validation-message">Ce champ est requis</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email professionnel</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="jean@entreprise.com" required>
+                        <span class="validation-message">Veuillez entrer une adresse email valide</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject" class="form-label">Sujet</label>
+                        <select id="subject" name="subject" class="form-input" required>
+                            <option value="">Sélectionnez un sujet...</option>
+                            <option value="demo">Demande de démo</option>
+                            <option value="quote">Devis personnalisé</option>
+                            <option value="support">Support technique</option>
+                            <option value="partnership">Partenariat</option>
+                            <option value="other">Autre</option>
+                        </select>
+                        <span class="validation-message">Veuillez sélectionner un sujet</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea id="message" name="message" class="form-textarea" placeholder="Comment pouvons-nous vous aider ?" required minlength="20"></textarea>
+                        <span class="validation-message">Le message doit contenir au moins 20 caractères</span>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-100">Envoyer le message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- FAQ CTA -->
+        <section class="section-padding text-center">
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Vous avez une question rapide ?</p>
+            <a href="tarifs.html" class="text-link">Consultez notre FAQ →</a>
+        </section>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="success-overlay" id="success-modal">
+        <div class="success-modal">
+            <div class="success-icon">✓</div>
+            <h3 class="mb-3">Message envoyé !</h3>
+            <p class="text-secondary mb-4">Merci de nous avoir contactés. Notre équipe reviendra vers vous sous 24h ouvrées.</p>
+            <button class="btn-primary" onclick="closeModal()">Fermer</button>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">AutoIA</a>
+                    <p>Solutions d'automatisation intelligente pour les entreprises modernes.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="solutions-ia.html">Solutions IA</a></li>
+                        <li><a href="cas-usage.html">Cas d'usage</a></li>
+                        <li><a href="tarifs.html">Tarifs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Entreprise</h4>
+                    <ul>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="temoignages.html">Témoignages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Confidentialité</a></li>
+                        <li><a href="#">CGU</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AutoIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth-oauth.js"></script>
+    <script>
+        // Validation de formulaire en temps réel
+        const form = document.getElementById('contact-form');
+        const inputs = form.querySelectorAll('input, select, textarea');
+
+        const patterns = {
+            email: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/
+        };
+
+        function validateField(field) {
+            const group = field.parentElement;
+            let isValid = true;
+
+            if (field.required && !field.value.trim()) {
+                isValid = false;
+            }
+
+            if (field.type === 'email' && field.value && !patterns.email.test(field.value)) {
+                isValid = false;
+            }
+
+            if (field.minLength && field.value.length < field.minLength) {
+                isValid = false;
+            }
+
+            if (isValid) {
+                group.classList.remove('error');
+                group.classList.add('success');
+            } else {
+                group.classList.remove('success');
+                group.classList.add('error');
+            }
+
+            return isValid;
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener('blur', () => validateField(input));
+            input.addEventListener('input', () => {
+                if (input.parentElement.classList.contains('error')) {
+                    validateField(input);
+                }
+            });
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isFormValid = true;
+
+            inputs.forEach(input => {
+                if (!validateField(input)) {
+                    isFormValid = false;
+                }
+            });
+
+            if (isFormValid) {
+                // Simulation d'envoi
+                const btn = form.querySelector('button[type="submit"]');
+                const originalText = btn.textContent;
+                btn.textContent = 'Envoi en cours...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    document.getElementById('success-modal').classList.add('active');
+                    form.reset();
+                    inputs.forEach(input => input.parentElement.classList.remove('success'));
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }, 1500);
+            }
+        });
+
+        function closeModal() {
+            document.getElementById('success-modal').classList.remove('active');
+        }
+
+        // Gestion de l'état connecté pour le header
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof authSession !== 'undefined' && authSession.isAuthenticated()) {
+                const userData = authSession.getUserData();
+                const authButtons = document.getElementById('auth-buttons');
+                if (authButtons && userData) {
+                    authButtons.innerHTML = `
+                        <a href="dashboard.html" class="btn-primary" style="display: flex; align-items: center; gap: 8px;">
+                            ${userData.avatar ? `<img src="${userData.avatar}" alt="Avatar" style="width: 24px; height: 24px; border-radius: 50%;">` : ''}
+                            Mon Espace
+                        </a>
+                    `;
+                    // Pré-remplir le formulaire
+                    document.getElementById('fullname').value = userData.name || '';
+                    document.getElementById('email').value = userData.email || '';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

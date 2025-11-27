@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez AutoIA : notre mission, notre vision et l'équipe d'experts en intelligence artificielle qui transforme vos défis en opportunités.">
+    <title>À Propos - Automatisation IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles spécifiques à la page À Propos */
+        .about-hero {
+            padding: 100px 0 60px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(68, 0, 255, 0.05) 100%);
+        }
+
+        .mission-section {
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .mission-image {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .mission-image img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .mission-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .value-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .team-section {
+            padding: 6rem 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .member-photo {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: filter 0.3s ease;
+        }
+
+        .team-member:hover .member-photo {
+            filter: grayscale(0%);
+        }
+
+        .member-info {
+            padding: 1.5rem;
+        }
+
+        .member-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-role {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .member-bio {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .timeline-section {
+            padding: 6rem 0;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--bg-dark);
+            border: 4px solid var(--primary-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid rgba(255, 255, 255, 0.05);
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent rgba(255, 255, 255, 0.05);
+        }
+
+        .right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid rgba(255, 255, 255, 0.05);
+            border-width: 10px 10px 10px 0;
+            border-color: transparent rgba(255, 255, 255, 0.05) transparent transparent;
+        }
+
+        .right::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            position: relative;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .timeline-year {
+            font-weight: 900;
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+            .timeline::after {
+                left: 31px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-item::before {
+                left: 60px;
+                border: medium solid white;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent white transparent transparent;
+            }
+            .left::after, .right::after {
+                left: 21px;
+            }
+            .right {
+                left: 0%;
+            }
+        }
+    </style>
+</head>
+<body class="page-a-propos" data-page-type="public">
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                AutoIA
+            </a>
+            <button class="burger-menu" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="solutions-ia.html">Solutions IA</a></li>
+                    <li><a href="cas-usage.html">Cas d'usage</a></li>
+                    <li><a href="temoignages.html">Témoignages</a></li>
+                    <li><a href="tarifs.html">Tarifs</a></li>
+                    <li><a href="a-propos.html" class="active">À propos</a></li>
+                </ul>
+                <div class="nav-cta" id="auth-buttons">
+                    <a href="login-oauth.html" class="btn-secondary">Connexion</a>
+                    <a href="demo.html" class="btn-primary">Démo Gratuite</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="about-hero container">
+            <h1 class="gradient-text" style="font-size: 3rem; font-weight: 900; margin-bottom: 1rem;">Notre Mission</h1>
+            <p style="color: var(--text-secondary); max-width: 700px; margin: 0 auto; font-size: 1.2rem;">
+                Démocratiser l'accès à l'intelligence artificielle pour permettre à chaque entreprise, quelle que soit sa taille, d'atteindre son plein potentiel.
+            </p>
+        </section>
+
+        <!-- Vision Section -->
+        <section class="mission-section container">
+            <div class="mission-grid">
+                <div class="mission-content">
+                    <span class="badge">Notre Vision</span>
+                    <h2 class="mb-4">L'avenir est automatisé, mais humain</h2>
+                    <p class="text-secondary mb-4">
+                        Chez AutoIA, nous croyons que la technologie ne doit pas remplacer l'humain, mais l'augmenter. Nos solutions sont conçues pour libérer vos équipes des tâches répétitives afin qu'elles puissent se concentrer sur la créativité, la stratégie et l'innovation.
+                    </p>
+                    <p class="text-secondary">
+                        Fondée en 2018 par une équipe d'ingénieurs passionnés et de data scientists, notre entreprise s'est rapidement imposée comme un leader dans l'intégration de solutions IA éthiques et performantes.
+                    </p>
+                </div>
+                <div class="mission-image">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Équipe travaillant sur un projet IA">
+                </div>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="section-padding container">
+            <h2 class="text-center mb-5">Nos Valeurs Fondamentales</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h3>Innovation</h3>
+                    <p class="text-secondary">Nous repoussons constamment les limites de ce qui est possible avec la technologie.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🛡️</div>
+                    <h3>Sécurité</h3>
+                    <p class="text-secondary">La protection de vos données est notre priorité absolue, intégrée dès la conception.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Transparence</h3>
+                    <p class="text-secondary">Pas de "boîte noire". Nous expliquons comment nos algorithmes prennent des décisions.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌱</div>
+                    <h3>Durabilité</h3>
+                    <p class="text-secondary">Nous optimisons nos modèles pour réduire leur empreinte carbone numérique.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="badge">L'Équipe</span>
+                    <h2>Rencontrez nos experts</h2>
+                    <p class="text-secondary">Les cerveaux derrière nos algorithmes</p>
+                </div>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="https://ui-avatars.com/api/?name=Alex+Durand&background=0D8ABC&color=fff&size=256" alt="Alex Durand" class="member-photo">
+                        <div class="member-info">
+                            <h3 class="member-name">Alex Durand</h3>
+                            <div class="member-role">CEO & Co-fondateur</div>
+                            <p class="member-bio">Expert en IA avec 15 ans d'expérience chez Google et IBM Watson.</p>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+Li&background=6C63FF&color=fff&size=256" alt="Sarah Li" class="member-photo">
+                        <div class="member-info">
+                            <h3 class="member-name">Sarah Li</h3>
+                            <div class="member-role">CTO</div>
+                            <p class="member-bio">Doctorat en Machine Learning, spécialisée en vision par ordinateur.</p>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://ui-avatars.com/api/?name=Marc+Dubois&background=FF6584&color=fff&size=256" alt="Marc Dubois" class="member-photo">
+                        <div class="member-info">
+                            <h3 class="member-name">Marc Dubois</h3>
+                            <div class="member-role">Head of Product</div>
+                            <p class="member-bio">Passionné par l'UX et la création d'interfaces intuitives pour l'IA.</p>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://ui-avatars.com/api/?name=Elena+Russo&background=43E97B&color=fff&size=256" alt="Elena Russo" class="member-photo">
+                        <div class="member-info">
+                            <h3 class="member-name">Elena Russo</h3>
+                            <div class="member-role">Lead Data Scientist</div>
+                            <p class="member-bio">Experte en NLP et en éthique de l'intelligence artificielle.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="timeline-section container">
+            <h2 class="text-center mb-5">Notre Histoire</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="timeline-year">2018</span>
+                        <h3>La Genèse</h3>
+                        <p class="text-secondary">Création d'AutoIA dans un garage avec une vision claire : rendre l'IA accessible.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="timeline-year">2019</span>
+                        <h3>Premier Produit</h3>
+                        <p class="text-secondary">Lancement de notre solution RPA qui séduit nos 50 premiers clients B2B.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="timeline-year">2021</span>
+                        <h3>Expansion</h3>
+                        <p class="text-secondary">Levée de fonds de 5M€ et ouverture de bureaux à Londres et Berlin.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="timeline-year">2023</span>
+                        <h3>Innovation IA</h3>
+                        <p class="text-secondary">Lancement de notre plateforme unifiée intégrant GPT-4 et Computer Vision.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="section-padding text-center">
+            <div class="glass-card container p-5">
+                <h2 class="mb-3">Rejoignez l'aventure</h2>
+                <p class="mb-4 text-secondary">Nous sommes toujours à la recherche de talents et de partenaires innovants.</p>
+                <div class="flex-center gap-1">
+                    <a href="contact.html" class="btn-primary">Nous contacter</a>
+                    <a href="https://linkedin.com" target="_blank" class="btn-secondary">Voir les offres d'emploi</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">AutoIA</a>
+                    <p>Solutions d'automatisation intelligente pour les entreprises modernes.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="solutions-ia.html">Solutions IA</a></li>
+                        <li><a href="cas-usage.html">Cas d'usage</a></li>
+                        <li><a href="tarifs.html">Tarifs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Entreprise</h4>
+                    <ul>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="temoignages.html">Témoignages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Confidentialité</a></li>
+                        <li><a href="#">CGU</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AutoIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth-oauth.js"></script>
+    <script>
+        // Gestion de l'état connecté pour le header
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof authSession !== 'undefined' && authSession.isAuthenticated()) {
+                const userData = authSession.getUserData();
+                const authButtons = document.getElementById('auth-buttons');
+                if (authButtons && userData) {
+                    authButtons.innerHTML = `
+                        <a href="dashboard.html" class="btn-primary" style="display: flex; align-items: center; gap: 8px;">
+                            ${userData.avatar ? `<img src="${userData.avatar}" alt="Avatar" style="width: 24px; height: 24px; border-radius: 50%;">` : ''}
+                            Mon Espace
+                        </a>
+                    `;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

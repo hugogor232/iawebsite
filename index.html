@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Transformez votre entreprise grâce à l'automatisation intelligente et l'IA. Solutions sur mesure pour optimiser vos processus et booster votre productivité.">
+    <title>Accueil - Automatisation IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles spécifiques à la page d'accueil */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding-top: 80px;
+            background: radial-gradient(circle at 50% 50%, rgba(68, 0, 255, 0.15) 0%, rgba(10, 10, 10, 0) 50%);
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+        }
+
+        .hero-background-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-color);
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--secondary-color);
+            bottom: 10%;
+            right: 5%;
+            animation-delay: -5s;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stats-section {
+            padding: 6rem 0;
+            background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(20,20,30,0.5) 50%, rgba(10,10,10,0) 100%);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 8rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            padding: 4rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(20px, -20px); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-ctas { flex-direction: column; }
+            .cta-content { padding: 2rem; }
+        }
+    </style>
+</head>
+<body class="page-accueil" data-page-type="public">
+
+    <!-- Navigation Publique -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                AutoIA
+            </a>
+            <button class="burger-menu" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="solutions-ia.html">Solutions IA</a></li>
+                    <li><a href="cas-usage.html">Cas d'usage</a></li>
+                    <li><a href="tarifs.html">Tarifs</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
+                </ul>
+                <div class="nav-cta" id="auth-buttons">
+                    <!-- Sera rempli par JS selon l'état de connexion -->
+                    <a href="login-oauth.html" class="btn-secondary">Connexion</a>
+                    <a href="demo.html" class="btn-primary">Démo Gratuite</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-background-elements">
+                <div class="floating-orb orb-1"></div>
+                <div class="floating-orb orb-2"></div>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">L'Intelligence Artificielle au service de votre croissance</h1>
+                <p class="hero-subtitle">
+                    Automatisez vos processus métier, réduisez les coûts opérationnels et libérez le potentiel de vos équipes grâce à nos solutions d'IA sur mesure.
+                </p>
+                <div class="hero-ctas">
+                    <a href="inscription.html" class="btn-primary">Commencer maintenant</a>
+                    <a href="demo.html" class="btn-secondary glass">Voir une démo</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Preview -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="badge">Nos Expertises</span>
+                    <h2>Solutions d'automatisation complètes</h2>
+                    <p>Une suite d'outils puissants pour transformer chaque aspect de votre entreprise.</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>RPA & Automatisation</h3>
+                        <p>Robots logiciels intelligents pour exécuter les tâches répétitives sans erreur et 24/7.</p>
+                        <a href="services.html" class="text-link">En savoir plus →</a>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🧠</div>
+                        <h3>Machine Learning</h3>
+                        <p>Algorithmes prédictifs pour anticiper les tendances du marché et optimiser vos décisions.</p>
+                        <a href="solutions-ia.html" class="text-link">Découvrir l'IA →</a>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>NLP & Chatbots</h3>
+                        <p>Assistants virtuels avancés pour un support client instantané et personnalisé.</p>
+                        <a href="cas-usage.html" class="text-link">Voir les cas d'usage →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="500">+<span id="count-1">0</span>%</span>
+                        <span class="stat-label">Gain de productivité</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="24">24/7</span>
+                        <span class="stat-label">Disponibilité opérationnelle</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="100"><span id="count-3">0</span>%</span>
+                        <span class="stat-label">Sécurité des données</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="10">x<span id="count-4">0</span></span>
+                        <span class="stat-label">ROI moyen annuel</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Value Proposition -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="grid-2-cols align-center">
+                    <div class="content-col">
+                        <span class="badge">Innovation</span>
+                        <h2>Pourquoi choisir notre plateforme ?</h2>
+                        <ul class="check-list">
+                            <li><strong>Intégration Transparente :</strong> Connecteurs natifs pour +500 applications (Salesforce, SAP, Microsoft 365).</li>
+                            <li><strong>Sécurité Maximale :</strong> Chiffrement de bout en bout et conformité RGPD stricte.</li>
+                            <li><strong>Tableau de Bord Intuitif :</strong> Suivez vos KPIs en temps réel via notre interface unifiée.</li>
+                            <li><strong>Support Dédié :</strong> Une équipe d'experts IA à vos côtés à chaque étape.</li>
+                        </ul>
+                        <a href="a-propos.html" class="btn-primary mt-4">Notre approche</a>
+                    </div>
+                    <div class="image-col glass-card p-4">
+                        <!-- Représentation abstraite de l'interface -->
+                        <div style="background: rgba(255,255,255,0.05); border-radius: 12px; height: 300px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.1);">
+                            <div style="text-align: center;">
+                                <div style="font-size: 4rem; margin-bottom: 1rem;">📊</div>
+                                <p style="color: var(--text-secondary);">Visualisation des données en temps réel</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Prêt à révolutionner votre entreprise ?</h2>
+                    <p class="mb-4">Rejoignez les entreprises innovantes qui ont déjà franchi le pas de l'automatisation intelligente.</p>
+                    <div class="flex-center gap-1">
+                        <a href="inscription.html" class="btn-primary">Créer un compte gratuit</a>
+                        <a href="contact.html" class="btn-secondary">Parler à un expert</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">AutoIA</a>
+                    <p>Solutions d'automatisation intelligente pour les entreprises modernes.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="solutions-ia.html">Solutions IA</a></li>
+                        <li><a href="cas-usage.html">Cas d'usage</a></li>
+                        <li><a href="tarifs.html">Tarifs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Entreprise</h4>
+                    <ul>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="temoignages.html">Témoignages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Confidentialité</a></li>
+                        <li><a href="#">CGU</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AutoIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth-oauth.js"></script>
+    <script>
+        // Animation des compteurs
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    obj.innerHTML = end;
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Intersection Observer pour déclencher les animations au scroll
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Animation des stats
+                    if (entry.target.classList.contains('stat-number')) {
+                        const target = parseInt(entry.target.getAttribute('data-target'));
+                        const id = entry.target.querySelector('span')?.id;
+                        if (id) {
+                            animateValue(document.getElementById(id), 0, target, 2000);
+                        } else if (entry.target.textContent.includes('24/7')) {
+                            // Cas spécial pour le texte statique
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-number').forEach(el => observer.observe(el));
+
+        // Gestion de l'état connecté pour le header
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof authSession !== 'undefined' && authSession.isAuthenticated()) {
+                const userData = authSession.getUserData();
+                const authButtons = document.getElementById('auth-buttons');
+                if (authButtons && userData) {
+                    authButtons.innerHTML = `
+                        <a href="dashboard.html" class="btn-primary" style="display: flex; align-items: center; gap: 8px;">
+                            ${userData.avatar ? `<img src="${userData.avatar}" alt="Avatar" style="width: 24px; height: 24px; border-radius: 50%;">` : ''}
+                            Mon Espace
+                        </a>
+                    `;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

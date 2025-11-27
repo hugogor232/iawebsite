@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Analysez les performances de vos projets d'automatisation. KPIs, graphiques et rapports détaillés.">
+    <title>Statistiques - AutoIA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles spécifiques à la page Statistiques */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: rgba(20, 20, 30, 0.95);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            margin-bottom: 3rem;
+        }
+
+        .user-profile-summary {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .user-avatar-small {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-color);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: rgba(68, 0, 255, 0.1);
+            color: #fff;
+        }
+
+        .sidebar-menu i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .dashboard-content {
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .stats-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .date-range-picker {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at top right, rgba(68, 0, 255, 0.1), transparent 70%);
+        }
+
+        .kpi-title {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .kpi-trend {
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .trend-up { color: #00cc66; }
+        .trend-down { color: #ff4d4d; }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 1.5rem;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .chart-placeholder {
+            flex-grow: 1;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 20px;
+            position: relative;
+        }
+
+        .bar {
+            width: 8%;
+            background: linear-gradient(to top, var(--primary-color), var(--secondary-color));
+            border-radius: 4px 4px 0 0;
+            transition: height 1s ease;
+            position: relative;
+        }
+
+        .bar:hover {
+            opacity: 0.8;
+        }
+
+        .bar::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .pie-chart-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            position: relative;
+        }
+
+        .pie-chart {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--primary-color) 0% 60%, 
+                var(--secondary-color) 60% 85%, 
+                #00cc66 85% 100%
+            );
+            position: relative;
+        }
+
+        .pie-hole {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            background: var(--bg-card);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .legend {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        @media (max-width: 992px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="page-statistiques" data-page-type="private">
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">AutoIA</a>
+            </div>
+
+            <div class="user-profile-summary">
+                <img id="sidebar-avatar" class="user-avatar-small" src="" alt="Avatar">
+                <div style="overflow: hidden;">
+                    <div id="sidebar-name" style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Utilisateur</div>
+                    <div id="sidebar-role" style="font-size: 0.8rem; color: var(--text-secondary);">Membre</div>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i>📊</i> Tableau de bord</a></li>
+                <li><a href="mes-projets.html"><i>📁</i> Mes projets</a></li>
+                <li><a href="mes-donnees.html"><i>📈</i> Mes données</a></li>
+                <li><a href="statistiques.html" class="active"><i>📉</i> Statistiques</a></li>
+                <li><a href="profil.html"><i>👤</i> Mon profil</a></li>
+                <li><a href="support.html"><i>💬</i> Support</a></li>
+            </ul>
+
+            <div style="margin-top: auto;">
+                <button onclick="logout()" class="btn-secondary w-100" style="justify-content: center;">Déconnexion</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="stats-header">
+                <div>
+                    <h1>Statistiques</h1>
+                    <p class="text-secondary">Analyse détaillée de vos performances.</p>
+                </div>
+                <select class="date-range-picker">
+                    <option>Ce mois-ci</option>
+                    <option>Le mois dernier</option>
+                    <option>Cette année</option>
+                </select>
+            </div>
+
+            <!-- KPIs -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-title">Taux de Succès</div>
+                    <div class="kpi-value">98.5%</div>
+                    <div class="kpi-trend trend-up">↗ +0.5%</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Temps Moyen / Tâche</div>
+                    <div class="kpi-value">1.2s</div>
+                    <div class="kpi-trend trend-down">↘ -0.3s (Amélioration)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Coût / Transaction</div>
+                    <div class="kpi-value">0.02€</div>
+                    <div class="kpi-trend trend-up">→ Stable</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Erreurs Détectées</div>
+                    <div class="kpi-value">12</div>
+                    <div class="kpi-trend trend-down">↘ -5 vs hier</div>
+                </div>
+            </div>
+
+            <!-- Graphiques -->
+            <div class="charts-grid">
+                <!-- Main Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Volume de Traitement</h3>
+                        <button class="btn-secondary btn-sm">Exporter</button>
+                    </div>
+                    <div class="chart-placeholder" id="main-chart">
+                        <!-- Barres générées par JS -->
+                    </div>
+                </div>
+
+                <!-- Pie Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Répartition par Type</h3>
+                    </div>
+                    <div class="pie-chart-container">
+                        <div class="pie-chart">
+                            <div class="pie-hole">
+                                <span style="font-weight: 700; font-size: 1.5rem;">Total</span>
+                                <span style="font-size: 0.9rem; color: var(--text-secondary);">100%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="legend">
+                        <div class="legend-item"><div class="dot" style="background: var(--primary-color);"></div> OCR (60%)</div>
+                        <div class="legend-item"><div class="dot" style="background: var(--secondary-color);"></div> NLP (25%)</div>
+                        <div class="legend-item"><div class="dot" style="background: #00cc66;"></div> Vision (15%)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Table -->
+            <div class="chart-card" style="height: auto;">
+                <div class="chart-header">
+                    <h3>Détails par Projet</h3>
+                    <a href="dashboard.html" class="text-link">Voir Dashboard</a>
+                </div>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                    <thead>
+                        <tr style="text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                            <th style="padding: 10px; color: var(--text-secondary);">Projet</th>
+                            <th style="padding: 10px; color: var(--text-secondary);">Requêtes</th>
+                            <th style="padding: 10px; color: var(--text-secondary);">Succès</th>
+                            <th style="padding: 10px; color: var(--text-secondary);">Coût</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stats-table-body">
+                        <!-- Rempli par JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth-oauth.js"></script>
+    <script>
+        // Protection de la page et chargement des données
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!protectPrivatePage()) return;
+            
+            // Affichage infos utilisateur
+            displayUserInfo();
+            
+            // Mise à jour sidebar
+            const userData = authSession.getUserData();
+            if (userData) {
+                document.getElementById('sidebar-name').textContent = userData.name;
+                document.getElementById('sidebar-role').textContent = userData.role === 'admin' ? 'Administrateur' : 'Membre';
+                if (userData.avatar) {
+                    document.getElementById('sidebar-avatar').src = userData.avatar;
+                }
+            }
+
+            // Chargement des graphiques
+            loadCharts();
+            loadTable();
+        });
+
+        function loadCharts() {
+            const chartContainer = document.getElementById('main-chart');
+            const data = [30, 50, 45, 70, 60, 80, 95, 85, 60, 75, 50, 65]; // Données mensuelles simulées
+            const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+
+            chartContainer.innerHTML = data.map((val, index) => `
+                <div class="bar" style="height: 0%" data-height="${val}%" data-label="${months[index]}"></div>
+            `).join('');
+
+            setTimeout(() => {
+                document.querySelectorAll('.bar').forEach(bar => {
+                    bar.style.height = bar.dataset.height;
+                });
+            }, 500);
+        }
+
+        function loadTable() {
+            const userStore = new UserData();
+            const projects = userStore.getProjects();
+            const tbody = document.getElementById('stats-table-body');
+
+            if (projects.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 20px; color: var(--text-secondary);">Aucune donnée disponible</td></tr>';
+                return;
+            }
+
+            // Simulation de stats pour chaque projet
+            tbody.innerHTML = projects.map(p => {
+                const requests = Math.floor(Math.random() * 5000) + 100;
+                const successRate = (90 + Math.random() * 10).toFixed(1);
+                const cost = (requests * 0.02).toFixed(2);
+                
+                return `
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <td style="padding: 15px 10px;">${p.name}</td>
+                        <td style="padding: 15px 10px;">${requests}</td>
+                        <td style="padding: 15px 10px; color: #00cc66;">${successRate}%</td>
+                        <td style="padding: 15px 10px;">${cost}€</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>

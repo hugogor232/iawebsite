@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez nos services d'automatisation IA : RPA, Machine Learning, NLP et Computer Vision pour optimiser vos processus métier.">
+    <title>Nos Services - Automatisation IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles spécifiques à la page Services */
+        .services-hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            background: radial-gradient(circle at top center, rgba(68, 0, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            padding: 2rem 0;
+            perspective: 1000px;
+        }
+
+        .service-card-3d {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            position: relative;
+            transition: transform 0.1s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card-3d:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 30px rgba(68, 0, 255, 0.1);
+            border-color: rgba(68, 0, 255, 0.3);
+        }
+
+        .card-content {
+            transform: translateZ(20px);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .service-desc {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .service-features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+        }
+
+        .service-features-list li {
+            margin-bottom: 0.8rem;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-features-list li::before {
+            content: "✓";
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        /* Feature Grid Section */
+        .features-matrix {
+            margin-top: 6rem;
+            background: rgba(10, 10, 10, 0.5);
+            border-radius: 24px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .matrix-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+        }
+
+        .matrix-header div:first-child {
+            text-align: left;
+        }
+
+        .matrix-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            align-items: center;
+            text-align: center;
+            transition: background 0.3s ease;
+        }
+
+        .matrix-row:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .matrix-row div:first-child {
+            text-align: left;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .check-icon {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        /* Process Section */
+        .process-section {
+            padding: 6rem 0;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .step-card {
+            background: var(--bg-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            width: 23%;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            min-width: 250px;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-dark);
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            margin: -60px auto 1.5rem;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(68, 0, 255, 0.3);
+        }
+
+        @media (max-width: 992px) {
+            .process-steps::before { display: none; }
+            .step-card { width: 48%; margin-top: 2rem; }
+            .matrix-header, .matrix-row { grid-template-columns: 1fr; gap: 1rem; text-align: left; }
+            .matrix-header div:not(:first-child), .matrix-row div:not(:first-child) { display: none; } /* Simplified for mobile */
+        }
+        
+        @media (max-width: 600px) {
+            .step-card { width: 100%; }
+        }
+    </style>
+</head>
+<body class="page-services" data-page-type="public">
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                AutoIA
+            </a>
+            <button class="burger-menu" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="solutions-ia.html">Solutions IA</a></li>
+                    <li><a href="cas-usage.html">Cas d'usage</a></li>
+                    <li><a href="tarifs.html">Tarifs</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
+                </ul>
+                <div class="nav-cta" id="auth-buttons">
+                    <a href="login-oauth.html" class="btn-secondary">Connexion</a>
+                    <a href="demo.html" class="btn-primary">Démo Gratuite</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="services-hero container">
+            <h1 class="gradient-text" style="font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem;">Nos Services d'Automatisation</h1>
+            <p style="color: var(--text-secondary); max-width: 700px; margin: 0 auto; font-size: 1.2rem;">
+                Déployez des solutions d'intelligence artificielle robustes et évolutives pour transformer vos opérations commerciales et accélérer votre croissance.
+            </p>
+        </section>
+
+        <!-- Services 3D Grid -->
+        <section class="container">
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="service-card-3d" data-tilt>
+                    <div class="card-content">
+                        <div class="service-icon">⚙️</div>
+                        <h3 class="service-title">RPA & Automatisation</h3>
+                        <p class="service-desc">
+                            Automatisation des processus robotiques pour gérer les tâches répétitives à fort volume. Libérez vos équipes des tâches administratives.
+                        </p>
+                        <ul class="service-features-list">
+                            <li>Saisie de données automatisée</li>
+                            <li>Gestion de facturation</li>
+                            <li>Migration de données</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="service-card-3d" data-tilt>
+                    <div class="card-content">
+                        <div class="service-icon">🧠</div>
+                        <h3 class="service-title">Machine Learning</h3>
+                        <p class="service-desc">
+                            Algorithmes d'apprentissage automatique pour prédire les tendances, optimiser les stocks et personnaliser l'expérience client.
+                        </p>
+                        <ul class="service-features-list">
+                            <li>Analyse prédictive</li>
+                            <li>Segmentation client</li>
+                            <li>Détection de fraude</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card-3d" data-tilt>
+                    <div class="card-content">
+                        <div class="service-icon">💬</div>
+                        <h3 class="service-title">NLP & Chatbots</h3>
+                        <p class="service-desc">
+                            Traitement du langage naturel pour comprendre et interagir avec vos clients 24/7 via des assistants virtuels intelligents.
+                        </p>
+                        <ul class="service-features-list">
+                            <li>Support client automatisé</li>
+                            <li>Analyse de sentiment</li>
+                            <li>Extraction d'informations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="service-card-3d" data-tilt>
+                    <div class="card-content">
+                        <div class="service-icon">👁️</div>
+                        <h3 class="service-title">Computer Vision</h3>
+                        <p class="service-desc">
+                            Analyse d'images et de vidéos pour le contrôle qualité, la sécurité et la reconnaissance d'objets en temps réel.
+                        </p>
+                        <ul class="service-features-list">
+                            <li>Contrôle qualité industriel</li>
+                            <li>Reconnaissance faciale</li>
+                            <li>Lecture OCR de documents</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Matrix -->
+        <section class="section-padding container">
+            <div class="text-center mb-5">
+                <h2>Comparatif des niveaux de service</h2>
+                <p class="text-secondary">Choisissez le niveau d'accompagnement adapté à vos besoins</p>
+            </div>
+            
+            <div class="features-matrix">
+                <div class="matrix-header">
+                    <div>Fonctionnalité</div>
+                    <div>Standard</div>
+                    <div>Business</div>
+                    <div>Enterprise</div>
+                </div>
+                
+                <div class="matrix-row">
+                    <div>Accès API REST</div>
+                    <div><span class="check-icon">✓</span></div>
+                    <div><span class="check-icon">✓</span></div>
+                    <div><span class="check-icon">✓</span></div>
+                </div>
+                <div class="matrix-row">
+                    <div>Support Technique</div>
+                    <div>Email 48h</div>
+                    <div>Prio 24h</div>
+                    <div>Dédié 24/7</div>
+                </div>
+                <div class="matrix-row">
+                    <div>Modèles IA Personnalisés</div>
+                    <div>-</div>
+                    <div><span class="check-icon">✓</span></div>
+                    <div><span class="check-icon">✓</span></div>
+                </div>
+                <div class="matrix-row">
+                    <div>Déploiement On-Premise</div>
+                    <div>-</div>
+                    <div>-</div>
+                    <div><span class="check-icon">✓</span></div>
+                </div>
+                <div class="matrix-row">
+                    <div>Formation Équipes</div>
+                    <div>Vidéos</div>
+                    <div>Webinaires</div>
+                    <div>Sur site</div>
+                </div>
+                <div class="matrix-row">
+                    <div>SLA Garanti</div>
+                    <div>99.0%</div>
+                    <div>99.9%</div>
+                    <div>99.99%</div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="tarifs.html" class="btn-primary">Voir les tarifs détaillés</a>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section class="process-section container">
+            <div class="text-center mb-5">
+                <span class="badge">Méthodologie</span>
+                <h2>Comment nous travaillons</h2>
+                <p class="text-secondary">Une approche structurée pour garantir le succès de votre automatisation</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Audit</h3>
+                    <p class="text-secondary">Analyse approfondie de vos processus actuels pour identifier les opportunités d'automatisation à fort ROI.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Stratégie</h3>
+                    <p class="text-secondary">Conception d'une feuille de route sur mesure et choix des technologies IA adaptées à vos objectifs.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Déploiement</h3>
+                    <p class="text-secondary">Développement agile et intégration transparente de la solution dans votre écosystème existant.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Support</h3>
+                    <p class="text-secondary">Maintenance continue, monitoring des performances et optimisation des modèles d'IA.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="section-padding text-center">
+            <div class="glass-card container p-5">
+                <h2 class="mb-3">Un projet spécifique en tête ?</h2>
+                <p class="mb-4 text-secondary">Nos experts sont là pour analyser vos besoins et vous proposer une solution sur mesure.</p>
+                <div class="flex-center gap-1">
+                    <a href="contact.html" class="btn-primary">Parler à un expert</a>
+                    <a href="cas-usage.html" class="btn-secondary">Voir des exemples</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">AutoIA</a>
+                    <p>Solutions d'automatisation intelligente pour les entreprises modernes.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="solutions-ia.html">Solutions IA</a></li>
+                        <li><a href="cas-usage.html">Cas d'usage</a></li>
+                        <li><a href="tarifs.html">Tarifs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Entreprise</h4>
+                    <ul>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="temoignages.html">Témoignages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Confidentialité</a></li>
+                        <li><a href="#">CGU</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AutoIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth-oauth.js"></script>
+    <script>
+        // Gestion de l'état connecté pour le header
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof authSession !== 'undefined' && authSession.isAuthenticated()) {
+                const userData = authSession.getUserData();
+                const authButtons = document.getElementById('auth-buttons');
+                if (authButtons && userData) {
+                    authButtons.innerHTML = `
+                        <a href="dashboard.html" class="btn-primary" style="display: flex; align-items: center; gap: 8px;">
+                            ${userData.avatar ? `<img src="${userData.avatar}" alt="Avatar" style="width: 24px; height: 24px; border-radius: 50%;">` : ''}
+                            Mon Espace
+                        </a>
+                    `;
+                }
+            }
+        });
+
+        // Effet 3D Tilt sur les cartes services
+        const cards = document.querySelectorAll('.service-card-3d');
+
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -10; // Rotation inverse axe X
+                const rotateY = ((x - centerX) / centerX) * 10;  // Rotation axe Y
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

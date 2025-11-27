@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez ce que nos clients disent de nous. Témoignages, avis et retours d'expérience sur nos solutions d'automatisation IA.">
+    <title>Témoignages Clients - Automatisation IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles spécifiques à la page Témoignages */
+        .testimonials-hero {
+            padding: 100px 0 60px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(68, 0, 255, 0.05) 100%);
+        }
+
+        .partners-logo-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3rem;
+            opacity: 0.7;
+            margin-bottom: 4rem;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+        }
+
+        .partners-logo-grid:hover {
+            filter: grayscale(0%);
+        }
+
+        .partner-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary-color);
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            opacity: 0.3;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-family: serif;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: auto;
+            padding-top: 1.5rem;
+        }
+
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ccc, #999);
+            object-fit: cover;
+        }
+
+        .client-details h4 {
+            margin: 0;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .client-details span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .testimonial-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .rating {
+            color: #ffc107;
+            margin-bottom: 1rem;
+        }
+
+        .video-testimonial {
+            margin-top: 4rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            background: #000;
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, background 0.3s ease;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .play-icon {
+            width: 0;
+            height: 0;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            border-left: 20px solid #fff;
+            margin-left: 4px;
+        }
+
+        .download-section {
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .download-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background 0.3s ease;
+        }
+
+        .download-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        @media (max-width: 768px) {
+            .partners-logo-grid {
+                gap: 2rem;
+            }
+            .download-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="page-temoignages" data-page-type="public">
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                AutoIA
+            </a>
+            <button class="burger-menu" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="solutions-ia.html">Solutions IA</a></li>
+                    <li><a href="cas-usage.html">Cas d'usage</a></li>
+                    <li><a href="temoignages.html" class="active">Témoignages</a></li>
+                    <li><a href="tarifs.html">Tarifs</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
+                </ul>
+                <div class="nav-cta" id="auth-buttons">
+                    <a href="login-oauth.html" class="btn-secondary">Connexion</a>
+                    <a href="demo.html" class="btn-primary">Démo Gratuite</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="testimonials-hero container">
+            <h1 class="gradient-text" style="font-size: 3rem; font-weight: 900; margin-bottom: 1rem;">Ils nous font confiance</h1>
+            <p style="color: var(--text-secondary); max-width: 700px; margin: 0 auto; font-size: 1.2rem;">
+                Découvrez comment nous avons aidé plus de 500 entreprises à transformer leur activité grâce à l'intelligence artificielle.
+            </p>
+        </section>
+
+        <!-- Partners Logos -->
+        <section class="container">
+            <div class="partners-logo-grid">
+                <div class="partner-logo"><span>🔷</span> TechCorp</div>
+                <div class="partner-logo"><span>🟢</span> GreenEnergy</div>
+                <div class="partner-logo"><span>🔺</span> FutureFinance</div>
+                <div class="partner-logo"><span>💠</span> MedHealth</div>
+                <div class="partner-logo"><span>🔸</span> GlobalLogistics</div>
+            </div>
+        </section>
+
+        <!-- Testimonials Grid -->
+        <section class="container mb-5">
+            <div class="testimonials-grid">
+                
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="rating">★★★★★</div>
+                    <p class="testimonial-text">
+                        L'intégration de l'IA dans notre service client a réduit nos délais de réponse de 80%. L'équipe d'AutoIA a été exceptionnelle du début à la fin.
+                    </p>
+                    <div class="client-info">
+                        <img src="https://ui-avatars.com/api/?name=Sophie+Martin&background=random" alt="Sophie Martin" class="client-avatar">
+                        <div class="client-details">
+                            <h4>Sophie Martin</h4>
+                            <span>CTO, TechCorp</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="rating">★★★★★</div>
+                    <p class="testimonial-text">
+                        Nous avons vu un ROI positif en seulement 3 mois. La solution de maintenance prédictive nous a fait économiser des milliers d'euros en arrêts de production.
+                    </p>
+                    <div class="client-info">
+                        <img src="https://ui-avatars.com/api/?name=Jean+Dupont&background=random" alt="Jean Dupont" class="client-avatar">
+                        <div class="client-details">
+                            <h4>Jean Dupont</h4>
+                            <span>Dir. Opérations, GreenEnergy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="rating">★★★★☆</div>
+                    <p class="testimonial-text">
+                        Une expertise technique impressionnante. Ils ont su adapter leurs modèles à nos contraintes spécifiques de sécurité bancaire.
+                    </p>
+                    <div class="client-info">
+                        <img src="https://ui-avatars.com/api/?name=Marc+Levy&background=random" alt="Marc Levy" class="client-avatar">
+                        <div class="client-details">
+                            <h4>Marc Levy</h4>
+                            <span>CISO, FutureFinance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="rating">★★★★★</div>
+                    <p class="testimonial-text">
+                        Leur plateforme est intuitive et puissante. Nous avons pu automatiser 95% de notre traitement de factures sans aucune connaissance en code.
+                    </p>
+                    <div class="client-info">
+                        <img src="https://ui-avatars.com/api/?name=Laura+Petit&background=random" alt="Laura Petit" class="client-avatar">
+                        <div class="client-details">
+                            <h4>Laura Petit</h4>
+                            <span>CFO, GlobalLogistics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 5 -->
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="rating">★★★★★</div>
+                    <p class="testimonial-text">
+                        Un partenaire de confiance pour notre transformation digitale. L'accompagnement humain est aussi qualitatif que la technologie.
+                    </p>
+                    <div class="client-info">
+                        <img src="https://ui-avatars.com/api/?name=Thomas+Bernard&background=random" alt="Thomas Bernard" class="client-avatar">
+                        <div class="client-details">
+                            <h4>Thomas Bernard</h4>
+                            <span>CEO, StartUp Flow</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 6 -->
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="rating">★★★★☆</div>
+                    <p class="testimonial-text">
+                        La détection d'anomalies en temps réel a sécurisé notre infrastructure. Je recommande vivement leurs solutions de cybersécurité IA.
+                    </p>
+                    <div class="client-info">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+Cohen&background=random" alt="Sarah Cohen" class="client-avatar">
+                        <div class="client-details">
+                            <h4>Sarah Cohen</h4>
+                            <span>Lead SecOps, DataSafe</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Video Testimonial Spotlight -->
+        <section class="container mb-5">
+            <h2 class="text-center mb-4">En vidéo</h2>
+            <div class="video-testimonial">
+                <div class="video-container" style="background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMWEwYjJmIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iMjQiPlZpZMOpbyBUw6ltb2lnbmFnZSBDbGllbnQ8L3RleHQ+PC9zdmc+') center/cover;">
+                    <div class="play-button" onclick="alert('Lecture de la vidéo témoignage...')">
+                        <div class="play-icon"></div>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3>Comment MedHealth a révolutionné le diagnostic assisté</h3>
+                    <p class="text-secondary">Entretien avec le Dr. Martin, Directeur de l'Innovation, sur l'impact de l'IA dans le parcours patient.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Downloadable Case Studies -->
+        <section class="container download-section">
+            <h2 class="mb-4">Études de cas détaillées</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="download-card">
+                    <div style="text-align: left;">
+                        <h4 style="margin: 0; color: #fff;">Optimisation Supply Chain - GlobalLogistics</h4>
+                        <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">PDF - 2.4 Mo</p>
+                    </div>
+                    <button class="btn-secondary" style="padding: 8px 20px; font-size: 0.9rem;">Télécharger</button>
+                </div>
+                <div class="download-card">
+                    <div style="text-align: left;">
+                        <h4 style="margin: 0; color: #fff;">Automatisation KYC Bancaire - FutureFinance</h4>
+                        <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">PDF - 1.8 Mo</p>
+                    </div>
+                    <button class="btn-secondary" style="padding: 8px 20px; font-size: 0.9rem;">Télécharger</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="section-padding text-center">
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Vous souhaitez obtenir les mêmes résultats ?</p>
+            <div class="flex-center gap-1">
+                <a href="contact.html" class="btn-primary">Parler à un expert</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">AutoIA</a>
+                    <p>Solutions d'automatisation intelligente pour les entreprises modernes.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="solutions-ia.html">Solutions IA</a></li>
+                        <li><a href="cas-usage.html">Cas d'usage</a></li>
+                        <li><a href="tarifs.html">Tarifs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Entreprise</h4>
+                    <ul>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="temoignages.html">Témoignages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Confidentialité</a></li>
+                        <li><a href="#">CGU</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AutoIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth-oauth.js"></script>
+    <script>
+        // Gestion de l'état connecté pour le header
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof authSession !== 'undefined' && authSession.isAuthenticated()) {
+                const userData = authSession.getUserData();
+                const authButtons = document.getElementById('auth-buttons');
+                if (authButtons && userData) {
+                    authButtons.innerHTML = `
+                        <a href="dashboard.html" class="btn-primary" style="display: flex; align-items: center; gap: 8px;">
+                            ${userData.avatar ? `<img src="${userData.avatar}" alt="Avatar" style="width: 24px; height: 24px; border-radius: 50%;">` : ''}
+                            Mon Espace
+                        </a>
+                    `;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

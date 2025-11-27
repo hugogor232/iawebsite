@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Traitement de l'authentification OAuth en cours...">
+    <title>Connexion en cours - AutoIA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles spécifiques à la page de callback */
+        .callback-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: radial-gradient(circle at 50% 50%, rgba(68, 0, 255, 0.1) 0%, rgba(10, 10, 10, 0) 70%);
+            text-align: center;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 2rem;
+        }
+
+        .status-message {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .sub-message {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .error-card {
+            background: rgba(255, 50, 50, 0.1);
+            border: 1px solid rgba(255, 50, 50, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 400px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .error-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ff4d4d;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="page-oauth-callback" data-page-type="system">
+
+    <div class="callback-container">
+        <div id="loading-state">
+            <div class="loader"></div>
+            <h2 class="status-message">Connexion sécurisée en cours...</h2>
+            <p class="sub-message">Nous vérifions vos identifiants, veuillez patienter.</p>
+        </div>
+
+        <div id="error-state" class="error-card">
+            <div class="error-icon">⚠️</div>
+            <h3 class="status-message">Échec de l'authentification</h3>
+            <p id="error-message" class="sub-message">Une erreur est survenue lors de la connexion.</p>
+            <a href="login-oauth.html" class="btn-primary" style="margin-top: 1.5rem; display: inline-block;">Retour à la connexion</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth-oauth.js"></script>
+    <script>
+        // Traitement du callback OAuth
+        window.addEventListener('DOMContentLoaded', async () => {
+            const loadingState = document.getElementById('loading-state');
+            const errorState = document.getElementById('error-state');
+            const errorMessage = document.getElementById('error-message');
+
+            // Simuler un délai réseau pour l'UX
+            setTimeout(async () => {
+                try {
+                    // Appel de la fonction définie dans auth-oauth.js
+                    // Cette fonction gère l'échange du code contre le token
+                    // et la création de la session
+                    const result = await handleOAuthCallback();
+
+                    if (result.success) {
+                        // Initialisation des données utilisateur par défaut si nouveau compte
+                        const userData = new UserData();
+                        if (userData.getProjects().length === 0) {
+                            userData.saveProjects([
+                                { name: 'Projet Démo', description: 'Votre premier projet d\'automatisation', status: 'En cours', createdAt: Date.now() }
+                            ]);
+                        }
+                        
+                        // Redirection gérée par handleOAuthCallback, mais sécurité supplémentaire :
+                        const redirectUrl = sessionStorage.getItem('redirect_after_login') || 'dashboard.html';
+                        sessionStorage.removeItem('redirect_after_login');
+                        window.location.href = redirectUrl;
+                    } else {
+                        throw new Error(result.error || 'Authentification échouée');
+                    }
+                } catch (err) {
+                    console.error('OAuth Error:', err);
+                    loadingState.style.display = 'none';
+                    errorState.style.display = 'block';
+                    errorMessage.textContent = err.message || 'Impossible de valider votre identité. Veuillez réessayer.';
+                    
+                    // Redirection automatique après 5 secondes
+                    setTimeout(() => {
+                        window.location.href = 'login-oauth.html';
+                    }, 5000);
+                }
+            }, 1000); // Délai artificiel de 1s
+        });
+    </script>
+</body>
+</html>
